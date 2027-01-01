@@ -1,0 +1,39 @@
+.class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.class-grid>.empty{grid-column:1/-1}
+.class-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:220px;padding:32px 24px;border:1px solid #e8ebf1;border-radius:26px;background:linear-gradient(145deg,#fff,#f4f6fb);text-align:center;color:#1d1d1f;transition:transform .25s,box-shadow .25s,border-color .25s}
+.class-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px #233d640a;border-color:#c7d4e8}
+.class-card-label{font-size:12px;color:#969ba5;letter-spacing:1px}
+.class-card h2{max-width:100%;margin:20px 0;font-size:28px;font-weight:600;line-height:1.4;letter-spacing:-.6px;overflow-wrap:anywhere}
+.class-card-count{font-size:12px;color:#86868b}
+.class-open{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;min-height:140px;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.class-choice{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;margin-bottom:8px;color:#86868b;font-size:12px;cursor:pointer}
+.class-choice input,.class-management input{width:20px;height:20px;margin:0;accent-color:#0071e3;cursor:pointer}
+.class-management{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;margin:0 0 22px;border:1px solid #e6eaf0;border-radius:16px;background:#f7f8fb;font-size:12px;color:#6e6e73}
+.class-management>label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#classSelectionCount{margin-right:auto;font-variant-numeric:tabular-nums}
+.class-management .btn{min-height:44px;font-size:12px}
+.class-management .btn:disabled{cursor:default}
+.class-management .delete-classes{background:#c94f45;color:#fff}
+.class-roster-dialog{width:min(580px,calc(100% - 32px))}
+#rosterGroupField[hidden]{display:none}
+#rosterNames{min-height:185px;line-height:1.8}
+.roster-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-top:-8px;color:#86868b;font-size:12px;font-variant-numeric:tabular-nums}
+.roster-notice{position:fixed;bottom:max(24px,env(safe-area-inset-bottom,0px));left:50%;z-index:45;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 20px;border-radius:15px;background:#282b32f2;color:#fff;font-size:13px;line-height:1.7;box-shadow:0 8px 30px #0000001c;pointer-events:none}
+.roster-notice[hidden]{display:none}
+.student-export-dialog{width:min(580px,calc(100% - 32px))}
+#exportClassName{overflow-wrap:anywhere;margin:0 0 14px}
+.export-students-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:#6e6e73;font-size:12px}
+.export-students-toolbar label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.export-students-toolbar .source-question-link{margin:0;min-height:44px;padding:8px 0;font-size:12px}
+#exportSelectionCount{margin-left:auto;color:#969ba5;font-variant-numeric:tabular-nums}
+.export-student-list{max-height:240px;overflow:auto;overscroll-behavior:contain;border:1px solid #e5e8ee;border-radius:14px;margin:0 0 22px}
+.export-student{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;border-bottom:1px solid #eef0f4;cursor:pointer;font-size:14px}
+.export-student:last-child{border:0}
+.export-student:hover{background:#f7f9fc}
+.export-student span{min-width:0;overflow-wrap:anywhere}
+.export-student small{margin-left:auto;flex-shrink:0;color:#969ba5;font-size:11px}
+.export-student input,.export-students-toolbar input{flex-shrink:0;width:19px;height:19px;margin:0;accent-color:#0071e3;cursor:pointer}
+@media(max-width:900px){.class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.class-card{min-height:204px}}
+@media(max-width:600px){.class-grid{grid-template-columns:minmax(0,1fr);gap:14px}.class-card{min-height:185px;padding:28px 22px;border-radius:22px}.class-card h2{font-size:25px;margin:16px 0}.export-students-toolbar{gap:8px 12px}.export-student{padding:12px;gap:10px}.export-student input,.export-students-toolbar input{width:22px;height:22px}.export-student-list{max-height:220px}}
+@media(hover:none){.class-card:hover{transform:none;box-shadow:none}}
+@media(max-width:600px){.class-management{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}.class-management .btn{width:100%;min-width:0}#classSelectionCount{margin-right:0;text-align:right}#importRosterForClass{grid-column:1/-1}.class-choice input,.class-management input{width:22px;height:22px}.class-roster-dialog{width:calc(100% - 24px)}}

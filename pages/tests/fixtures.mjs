@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {Document,Packer,Paragraph,PageBreak,Table,TableRow,TableCell} from 'docx';
+import {PDFDocument,StandardFonts} from 'pdf-lib';
+import {zipSync,strToU8} from 'fflate';
+export async function fixtures(directory){
+ await fs.mkdir(directory,{recursive:true});const lines=['初中数学浏览器测试卷','一、选择题','1. 下列哪个数是正数（ ） A. -2 B. -1 C. 1 D. 0','二、填空题','2. 计算：2 + 3 = ____。','三、判断题','3. 判断：两条平行直线永不相交。（ ）','四、解答题','4. 解方程：2x + 3 = 7。'];
+ const questions=[...lines.map(text=>new Paragraph(text)),new Paragraph({children:[new PageBreak()]}),...['参考答案与试题解析','1. 【答案】C。【解析】1 大于 0，所以是正数。','2. 【答案】5。【解析】同号正数相加，2 + 3 = 5。','3. 【答案】正确。【解析】同一平面内的平行直线不相交。','4. 【答案】x = 2。【解析】移项得 2x = 4，两边同除以 2。'].map(text=>new Paragraph(text))];
+ const paper=await Packer.toBuffer(new Document({styles:{default:{document:{run:{font:'Microsoft YaHei',size:24}}}},sections:[{children:questions}]}));await fs.writeFile(path.join(directory,'source.docx'),paper);
+ const names=[['序号','学生姓名','家长姓名'],['1','张 三','赵六'],['2','李四','钱七'],['3','张三','王五']];await fs.writeFile(path.join(directory,'roster.docx'),await Packer.toBuffer(new Document({sections:[{children:[new Paragraph('七年级1班学生名单'),new Table({rows:names.map(row=>new TableRow({children:row.map(value=>new TableCell({children:[new Paragraph(value)]}))}))})]}]})));
+ const files={'xl/workbook.xml':'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="七年级1班" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>','xl/worksheets/sheet1.xml':'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+names.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((value,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr"><is><t>'+value+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>'};await fs.writeFile(path.join(directory,'roster.xlsx'),zipSync(Object.fromEntries(Object.entries(files).map(([key,value])=>[key,strToU8(value)]))));
+ const pdf=await PDFDocument.create(),font=await pdf.embedFont(StandardFonts.Helvetica),page=pdf.addPage([595,842]);['Sample paper','1. A + B = C','2. D - E = F','3. G + H = I','4. J - K = L'].forEach((text,i)=>page.drawText(text,{x:48,y:790-i*140,size:18,font}));await fs.writeFile(path.join(directory,'source.pdf'),await pdf.save());return directory;
+}

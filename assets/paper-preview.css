@@ -1,0 +1,16 @@
+.paper-preview{overflow:hidden;border:1px solid #e5e5e7;border-radius:18px;background:#f5f5f7;margin-top:10px}
+.paper-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 18px;background:#fbfbfd;border-bottom:1px solid #e5e5e7}
+.paper-preview-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#6e6e73}
+.paper-preview-controls{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.paper-preview-arrow{display:grid;place-items:center;border:0;background:transparent;border-radius:50%;width:32px;height:32px;font-size:25px;line-height:1;color:#515154}
+.paper-preview-arrow:hover:enabled{background:#e8e8ed}.paper-preview-arrow:disabled{opacity:.25;cursor:default}
+.paper-preview-pagination{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#86868b;font-size:12px;font-variant-numeric:tabular-nums}
+.paper-preview-pagination input{width:42px;padding:5px 2px;text-align:center;border:1px solid #dcdce1;border-radius:7px;background:#fff;color:#1d1d1f;appearance:textfield;-moz-appearance:textfield}
+.paper-preview-pagination input::-webkit-inner-spin-button,.paper-preview-pagination input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.paper-preview-zoom{max-width:112px;padding:6px 9px;border:1px solid #dcdce1;border-radius:8px;background:#fff;color:#515154;font-size:12px}
+.paper-preview-stage{max-height:76vh;max-height:76dvh;overflow:auto;overscroll-behavior:contain;padding:24px;scrollbar-gutter:stable;background:#f0f0f3}
+.paper-preview-image{display:block;height:auto;margin:0 auto;box-shadow:0 3px 16px #0000000b;background:#fff}
+.paper-preview-status{text-align:center;padding:44px 20px;color:#86868b;font-size:13px;line-height:1.8}
+.paper-preview [hidden]{display:none!important}.paper-preview-status .source-question-link{margin:12px auto 0;font-size:13px}
+.paper-preview-legacy{display:block;width:100%;height:75vh;border:0;background:#fff}
+@media(max-width:760px){.paper-preview{border-radius:14px}.paper-preview-toolbar{padding:12px;flex-direction:column;gap:10px}.paper-preview-name{max-width:100%;font-size:12px}.paper-preview-controls{justify-content:center;gap:10px;width:100%}.paper-preview-stage{padding:12px}.paper-preview-zoom{font-size:11px}.paper-preview-status{padding:32px 12px;font-size:12px}}

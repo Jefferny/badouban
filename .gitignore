@@ -1,0 +1,13 @@
+node_modules/
+.data/
+tmp/
+output/
+pages/dist/
+pages/src/generated/
+.env
+.env.*
+*.sqlite*
+*.zip
+*.tar
+*.pem
+*.key

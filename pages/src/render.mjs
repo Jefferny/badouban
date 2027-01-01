@@ -1,0 +1,14 @@
+export function canvas(width,height){const result=document.createElement('canvas');result.width=Math.max(1,Math.ceil(width));result.height=Math.max(1,Math.ceil(height));return result}
+export const png=canvas=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('当前设备无法生成图像，请减少页数后重试。')),'image/png'));
+export async function bitmap(blob){if(typeof createImageBitmap==='function')return createImageBitmap(blob);const url=URL.createObjectURL(blob);try{const image=new Image();image.src=url;await image.decode();return image}finally{URL.revokeObjectURL(url)}}
+export async function cropPage(page,region){
+ const image=await bitmap(page.blob),sx=image.width/page.width,sy=image.height/page.height,x=Math.max(0,Math.floor(region.left*sx)),y=Math.max(0,Math.floor(region.top*sy)),w=Math.max(1,Math.min(image.width-x,Math.ceil((region.right-region.left)*sx))),h=Math.max(1,Math.min(image.height-y,Math.ceil((region.bottom-region.top)*sy))),surface=canvas(w,h),context=surface.getContext('2d',{willReadFrequently:true});
+ context.fillStyle='#fff';context.fillRect(0,0,w,h);context.drawImage(image,x,y,w,h,0,0,w,h);image.close?.();const pixels=context.getImageData(0,0,w,h).data;let first=h,last=-1;
+ for(let row=0;row<h;row++){let ink=0;for(let col=0;col<w;col+=2){const n=(row*w+col)*4;if(pixels[n+3]>50&&Math.min(pixels[n],pixels[n+1],pixels[n+2])<246)ink++;if(ink>=2){first=Math.min(first,row);last=row;break}}}
+ let trimmed=surface;if(last>=first){const top=Math.max(0,first-10),height=Math.min(h,last+11)-top;trimmed=canvas(w,height);trimmed.getContext('2d').drawImage(surface,0,top,w,height,0,0,w,height)}
+ const blob=await png(trimmed),result={blob,width:trimmed.width,height:trimmed.height};surface.width=0;if(trimmed!==surface)trimmed.width=0;return result;
+}
+export async function buildCrops(record,progress=()=>{}){
+ const crops={};let completed=0;for(const question of record.metadata.questions){const group={original:[],answers:[]};for(const [field,regions]of [['original',question.regions],['answers',question.answerRegions||[]]])for(const region of regions){const page=record.pages[region.page];if(!page)throw Error('题目页码与原卷不一致。');group[field].push(await cropPage(page,region))}crops[question.id]=group;progress(++completed,record.metadata.questions.length);await new Promise(resolve=>setTimeout(resolve,0))}return crops;
+}
+export async function pieces(images){const result=[];for(const image of images){const heightLimit=Math.max(1,Math.floor(image.width*1.3));if(image.height<=heightLimit){result.push(image);continue}const source=await bitmap(image.blob);for(let top=0;top<image.height;top+=heightLimit){const height=Math.min(heightLimit,image.height-top),surface=canvas(image.width,height);surface.getContext('2d').drawImage(source,0,top,image.width,height,0,0,image.width,height);result.push({blob:await png(surface),width:image.width,height});surface.width=0}source.close?.()}return result}

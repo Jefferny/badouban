@@ -1,0 +1,202 @@
+/* 手机、平板布局；桌面字号和页面层级保持原有设置。 */
+.home-migration{margin-top:22px;min-height:44px;padding:10px 18px;border:0;background:transparent;color:#86868b;font:inherit;font-size:12px;cursor:pointer}
+.migration-operation{display:block;width:100%;min-height:44px;margin:16px 0}
+.batch-management .table-select-all{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
+.table-select-all input{width:20px;height:20px;margin:0;accent-color:#0071e3;cursor:pointer}
+@media screen{
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:100px}
+ html:has(dialog[open]){overflow:hidden}
+ .site-header{padding-top:env(safe-area-inset-top,0px)}
+ .app{padding-top:calc(82px + env(safe-area-inset-top,0px))}
+ .main{padding-bottom:max(64px,env(safe-area-inset-bottom,0px))}
+ .paper-preview-stage,.statistics-scroll{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+}
+@media screen and (max-width:1100px){
+ .main{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+ .photo-welcome{padding:32px;min-height:240px}
+ .photo-welcome>div{max-width:100%}
+ .photo-welcome h1{max-width:100%;overflow-wrap:anywhere}
+ .photo-welcome .actions,.photo-welcome .paper-controls{gap:8px}
+ .btn,.paper-controls .btn,.grid-toolbar-actions .btn{min-height:44px}
+ .directory-link,.directory-current{min-height:44px;display:inline-flex;align-items:center}
+ .directory-nav ol{row-gap:0}
+ .student-controls select,.filter,.search{min-height:44px}
+ .paper-card{min-width:0}
+ .paper-open{min-height:160px}
+ .paper-open h3{overflow-wrap:anywhere}
+ .paper-choice{min-height:44px;margin-bottom:10px}
+ .paper-choice input,.row-selection input{width:22px;height:22px}
+ .statistics-panel{margin-top:36px}
+ .statistics-panel .grid-toolbar{align-items:flex-start}
+ .statistics-scroll{overscroll-behavior-x:contain;scroll-padding-inline:124px 52px}
+ .editable-statistics .answer-state-select{width:52px;height:44px}
+ .editable-statistics .student-input{min-height:44px}
+ .editable-statistics .attendance-input{height:44px}
+ .editable-statistics .source-question-link{min-height:44px;padding:8px 2px}
+ .editable-statistics .row-selection{width:48px}
+ .editable-statistics .row-selection label{display:grid;place-items:center;min-height:44px;margin:-6px;cursor:pointer}
+ .selection-track{width:48px}
+ .editable-statistics[data-managing="true"] .accuracy-column,.editable-statistics[data-managing="true"] .accuracy-cell{right:48px}
+ .modal{max-height:calc(var(--visual-viewport-height,100dvh) - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+ .modal[open]{display:flex;flex-direction:column}
+ .modal-head{flex:0 0 auto;padding:22px 24px 10px;align-items:flex-start}
+ .modal-head h2{padding-top:7px;overflow-wrap:anywhere}
+ .modal-head .close{flex:0 0 44px;width:44px;height:44px}
+ .modal>.form{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 24px 24px;-webkit-overflow-scrolling:touch}
+ .field input,.field select{min-height:46px;min-width:0;max-width:100%}
+ .field input[type=file]{overflow:hidden;font-size:13px}
+ .field input[type=file]::file-selector-button{min-height:36px;border:0;border-radius:7px;padding:7px 12px;margin-right:10px;background:#f0f2f6;color:#343941;font:inherit}
+ .form-actions{position:sticky;bottom:-24px;z-index:2;padding:14px 0 0;background:#fff;box-shadow:0 -10px 12px #ffffffed}
+ .form-actions .btn{min-height:44px}
+ .workflow-status{overflow-wrap:anywhere}
+ .source-question-dialog{width:min(900px,calc(100% - 32px))}
+ .paper-preview-arrow{width:44px;height:44px}
+ .paper-preview-pagination input,.paper-preview-zoom{min-height:44px}
+ .paper-preview-stage{max-height:68vh;max-height:68dvh;scrollbar-gutter:auto}
+}
+@media screen and (min-width:700px) and (max-width:1100px){
+ .term-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .term-card{min-height:208px;padding:28px 16px}
+ .term-card:nth-child(1){grid-area:1/1}.term-card:nth-child(2){grid-area:2/1}
+ .term-card:nth-child(3){grid-area:1/2}.term-card:nth-child(4){grid-area:2/2}
+ .term-card:nth-child(5){grid-area:1/3}.term-card:nth-child(6){grid-area:2/3}
+ .term-card .term-grade{font-size:30px}
+ .home-intro.home-simple{padding-left:32px;padding-right:32px}
+ .home-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .home-entry{height:clamp(240px,31vw,300px)}
+ .home-entry-copy{padding:28px}
+}
+@media screen and (max-width:760px){
+ html{scroll-padding-top:88px}
+ .app{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+ .main{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+ .photo-welcome{padding:26px 24px;min-height:250px;margin-top:20px;margin-bottom:28px}
+ .photo-welcome h1{font-size:32px;line-height:1.3;letter-spacing:-1px;margin-top:0}
+ .photo-welcome .actions,.photo-welcome .paper-controls{gap:8px}
+ .photo-welcome .actions .btn,.photo-welcome .paper-controls .btn{padding:10px 14px;min-height:44px}
+ .student-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+ .student-controls label{display:grid;min-width:0;gap:8px}
+ .student-controls select{width:100%;min-width:0}
+ .student-controls .btn{min-height:44px}
+ .section-head{gap:12px}
+ .section-head>div{min-width:0}
+ .categories{gap:10px}
+ .category{min-width:0;padding:18px 12px}
+ .category h3{overflow-wrap:anywhere}
+ .category p{overflow-wrap:anywhere}
+ .records-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .records-bar .search,.records-bar .filter{width:100%;min-width:0}
+ .record{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:8px}
+ .record>.cat-icon{grid-column:1;grid-row:1}
+ .record-body{grid-column:2;min-width:0}
+ .record-actions{grid-column:2;display:flex;flex-direction:row;justify-content:flex-end}
+ .record-actions .text-btn{min-width:44px;min-height:44px;padding:10px}
+ .record-meta{flex-wrap:wrap;gap:8px}
+ .paper-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .paper-card,.semester-paper{padding:22px}
+ .paper-card h3{font-size:19px;margin-top:22px}
+ .paper-batch-bar{gap:12px;flex-wrap:wrap;padding:14px}
+ .statistics-panel .grid-toolbar{display:block}
+ .statistics-panel .grid-toolbar>div:first-child{display:block}
+ .statistics-panel #gridCount{display:block;margin-top:7px}
+ .grid-toolbar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;width:100%}
+ .grid-toolbar-actions .btn{width:100%;padding:10px 12px;min-height:44px}
+ .grid-toolbar-actions #addGenius{grid-column:1;grid-row:1}
+ .grid-toolbar-actions #manageTable{grid-column:2;grid-row:1}
+ .grid-toolbar-actions #importClassRoster{grid-column:1;grid-row:2}
+ .grid-toolbar-actions #exportWrongQuestions{grid-column:2;grid-row:2}
+ .statistics-scroll{margin-top:22px;scroll-padding-inline:116px 48px}
+ .editable-statistics{min-width:calc(308px + 132px * var(--question-count))}
+ .editable-statistics[data-empty="true"]{width:308px}
+ .editable-statistics[data-managing="true"]{min-width:calc(356px + 132px * var(--question-count))}
+ .editable-statistics[data-managing="true"][data-empty="true"]{width:356px}
+ .student-track{width:112px}.attendance-track{width:116px}.accuracy-track{width:80px}
+ .editable-statistics .student-column{box-shadow:1px 0 0 #e4e7ed;padding-left:10px}
+ .editable-statistics .attendance-input{width:104px;max-width:104px;padding:6px 3px}
+ .editable-statistics th,.editable-statistics td{height:66px;padding-left:8px;padding-right:8px}
+ .editable-statistics thead th{height:auto;padding-top:20px;padding-bottom:18px}
+ .editable-statistics .question-column{vertical-align:top}
+ .editable-statistics .answer-state-select{border-color:#e7eaf0;background:#ffffff80}
+ .editable-statistics .accuracy-column,.editable-statistics .accuracy-cell,.editable-statistics[data-managing="true"] .accuracy-column,.editable-statistics[data-managing="true"] .accuracy-cell{position:static}
+ .batch-management{gap:10px}
+ .batch-management>span{width:auto;flex:1;min-width:120px}
+ .table-select-all input{width:22px;height:22px}
+ .batch-management .delete-selection,.batch-management .close-management{min-height:44px}
+ .batch-management .delete-selection{padding:10px 18px}
+ .editable-statistics .row-selection{padding:10px 8px}
+ .modal{width:calc(100% - 24px);border-radius:22px}
+ .modal-head{padding:16px 18px 6px}
+ .modal>.form{padding:14px 20px 20px}
+ .form-actions{bottom:-20px}
+ .field input,.field select,.field textarea,.student-controls select,.search,.filter,.editable-statistics .student-input,.editable-statistics .attendance-input,.paper-preview-pagination input,.paper-preview-zoom{font-size:16px}
+ .paper-preview-toolbar{padding:12px;gap:8px}
+ .paper-preview-controls{gap:8px}
+ .paper-preview-pagination input{width:44px}
+ .paper-preview-zoom{max-width:126px;padding:8px 5px}
+ .paper-preview-stage{padding:10px}
+ .source-question-dialog{width:calc(100% - 24px)}
+}
+@media screen and (max-width:600px){
+ .site-header-inner{position:relative;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));height:72px}
+ .brand{width:156px;height:31px;max-width:none}
+ .home-intro.home-simple{min-height:calc(100svh - 72px - env(safe-area-inset-top,0px));padding:32px max(20px,env(safe-area-inset-left,0px)) max(30px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-right,0px))}
+ .home-entry{height:200px}
+ .home-entry-copy{padding:26px}
+ .term-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .term-card{min-height:180px;padding:24px 12px;border-radius:22px}
+ .term-card .term-grade{font-size:26px}
+ .term-card .term-season{margin-top:9px}
+ .term-card .term-count{margin-top:20px}
+ .paper-grid{grid-template-columns:minmax(0,1fr)}
+ .paper-open{min-height:145px}
+ .paper-material summary{padding:18px 0;min-height:56px}
+ .file-link{line-height:1.7}
+ .photo-welcome .actions,.photo-welcome .paper-controls{width:100%}
+ .photo-welcome .actions .btn{flex:1}
+ .photo-welcome .paper-controls .btn{flex:1;padding-left:8px;padding-right:8px}
+ .form-actions .btn{flex:1;min-width:0}
+ .paper-preview-controls{flex-wrap:wrap;justify-content:center}
+}
+@media screen and (max-width:359px){
+ .main{padding-left:16px;padding-right:16px}
+ .home-simple .home-kicker{gap:12px}
+ .home-simple .home-kicker-tagline{letter-spacing:0}
+ .photo-welcome{padding:24px 18px}
+ .photo-welcome h1{font-size:29px}
+ .photo-welcome .paper-controls{gap:6px}
+ .photo-welcome .paper-controls .btn{font-size:10px}
+ .term-card .term-grade{font-size:24px}
+ .categories{grid-template-columns:1fr}
+ .category{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px}
+ .category .cat-top{display:contents}.category .arrow{display:none}
+ .category h3,.category p{margin:0}.category p b{font-size:20px}
+ .paper-preview-controls{gap:4px}
+ .paper-preview-zoom{font-size:14px;max-width:112px}
+}
+@media screen and (max-height:500px) and (orientation:landscape) and (max-width:1100px){
+ .photo-welcome{min-height:190px;padding:24px}
+ .home-intro.home-simple{padding-top:24px;padding-bottom:28px}
+ .home-simple .home-heading{padding-bottom:24px}
+ .home-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+ .home-entry{height:190px}
+ .home-entry-copy{padding:22px}
+ .home-entry-title{font-size:28px}
+ .home-entry-description{font-size:12px}
+ .paper-preview-stage{max-height:70dvh}
+ .modal-head{padding-top:10px;padding-bottom:4px}
+ .modal>.form{padding-top:8px}
+}
+@media (hover:none){
+ button,a,summary{touch-action:manipulation}
+ .home-entry:hover,.term-card:hover,.paper-card:hover{transform:none;box-shadow:none}
+ .home-entry:hover .home-entry-image{transform:none}
+}
+@media screen and (hover:none) and (pointer:coarse){
+ .field input,.field select,.field textarea,.student-controls select,.search,.filter,.editable-statistics .student-input,.editable-statistics .attendance-input,.paper-preview-pagination input,.paper-preview-zoom{font-size:16px}
+ .btn,.text-btn,.modal-head .close,.editable-statistics .answer-state-select,.editable-statistics .student-input,.editable-statistics .attendance-input,.paper-preview-arrow,.paper-preview-pagination input,.paper-preview-zoom{min-height:44px}
+ .text-btn,.modal-head .close,.paper-preview-arrow{min-width:44px}
+ .modal{max-height:calc(var(--visual-viewport-height,100dvh) - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ .modal[open]{display:flex;flex-direction:column}
+ .modal-head{flex:0 0 auto}
+ .modal>.form{min-height:0;overflow:auto;overscroll-behavior:contain}
+}

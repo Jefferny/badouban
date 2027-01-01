@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {splitQuestions} from '../src/generated/question-analysis.mjs';
+import {extractRosterNames} from '../src/generated/roster-analysis.mjs';
+import {validateRecords} from '../src/db.mjs';
+const pages=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+test('共享题目分析规则保留原题与对应答案',()=>{const result=splitQuestions([{width:600,height:800,lines:['数学练习卷','一、选择题','1. 选择正确答案 A.1 B.2','二、填空题','2. 计算：2+3=____','参考答案与试题解析','1. 答案为A，解析为正数的定义。','2. 答案为5，解析为整数加法。'].map((text,index)=>({text,x:40,y:20+index*70,w:400,h:20}))}]);assert.equal(result.questions.length,2);assert.equal(result.questions[0].type,'选择题');assert.ok(result.questions.every(q=>q.hasAnswer));assert.ok(result.questions.every(q=>q.answerRegions.length));});
+test('浏览器名单分析复用姓名列识别和自动去重',()=>{const result=extractRosterNames({grids:[{name:'七年级1班',rows:[['序号','学生姓名','家长姓名'],['1','张三','赵六'],['2','张 三','李四'],['3','王五','孙七']]}]});assert.deepEqual(result.groups[0].names,['张三','王五']);assert.equal(result.groups[0].duplicateCount,1)});
+test('备份校验不保留外部附件跳转且拒绝损坏记录',()=>{const id='12345678-1234-1234-1234-123456789abc',store={'shiti-math-v1':'{"students":[],"records":[]}','shiti-classes-v1':'[]','shiti-papers-v1':JSON.stringify([{id:'p1',sourceId:id,results:[],file:{name:'source.pdf',data:'https://old.example/file'}}])},validated=validateRecords(store);assert.ok(!validated['shiti-papers-v1'].includes('old.example'));assert.throws(()=>validateRecords({...store,'shiti-papers-v1':'{}'}))});
+test('发布输出仅包含静态依赖，OCR 模型在本站且文件低于 Pages 单文件上限',async()=>{const dist=path.join(pages,'dist'),html=await fs.readFile(path.join(dist,'index.html'),'utf8');assert.match(html,/assets\/boot\.js/);assert.ok(!/<script[^>]+src="https?:/i.test(html));assert.ok(!html.includes('cloud-store.js'));for(const lang of ['chi_sim','eng']){const info=await fs.stat(path.join(dist,'vendor','ocr','lang',lang+'.traineddata.gz'));assert.ok(info.size<4*1024*1024)}const walk=async directory=>{for(const item of await fs.readdir(directory,{withFileTypes:true})){assert.ok(!['.env','.data','node_modules'].includes(item.name));const file=path.join(directory,item.name);if(item.isDirectory())await walk(file);else assert.ok((await fs.stat(file)).size<100*1024*1024)}};await walk(dist)});
